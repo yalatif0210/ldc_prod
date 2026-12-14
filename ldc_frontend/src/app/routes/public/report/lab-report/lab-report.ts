@@ -456,7 +456,8 @@ export class LabReport extends FormBaseComponent implements OnInit, OnDestroy {
           validatorRules[this.equipmentName as keyof typeof validatorRules],
           this.auth.userAccountId!,
           Number(this.equipmentId),
-          this.equipmentName
+          this.equipmentName,
+          this.periodName
         )
         .subscribe(response => {
           this.openValidationDialog({

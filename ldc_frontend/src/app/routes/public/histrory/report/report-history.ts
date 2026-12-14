@@ -344,7 +344,7 @@ export class ReportHistory extends FormBaseComponent implements OnInit, OnDestro
           );
           return forkJoin({
             lastFinalized: this.service.findLastsFinalizedReportByEquipmentForAccount(
-              report.account.id, report.equipment.name
+              report.account.id, report.equipment.name, report.period?.periodName ?? ''
             ),
             equipmentInfo: this.service.getEquipmentInfo(report.equipment.name),
           });

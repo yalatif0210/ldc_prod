@@ -81,7 +81,7 @@ class ReportController {
     public List<Report> lastsFinalizedReportByEquipmentAndAccount(
             @Argument @Valid @RequestBody LastFinalizedReportByEquipmentAndAccount request) {
         return reportRepository.findLastsValidReportByAccountAndEquipment(request.account_id(),
-                request.equipment_name(), 4L);
+                request.equipment_name(), 4L, request.period_name() != null ? request.period_name() : "");
     }
 
     @QueryMapping

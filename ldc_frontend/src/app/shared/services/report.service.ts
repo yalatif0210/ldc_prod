@@ -346,11 +346,15 @@ export class ReportService extends SharedService {
     }).pipe(map((response: any) => response.data.lastsFinalizedReportByEquipmentAndAccount));
   }
 
-  findLastsFinalizedReportByEquipmentForAccount(account_id: any, equipment_name: string) {
+  /** Rapports validés qui PRÉCÈDENT la semaine period_name (stock initial de l'historique). */
+  findLastsFinalizedReportByEquipmentForAccount(
+    account_id: any, equipment_name: string, period_name: string
+  ) {
     return this.query(ReportModel.lastsFinalizedReportByEquipmentAndAccount, {
       request: {
         account_id,
         equipment_name,
+        period_name,
       },
     }).pipe(map((response: any) => response.data.lastsFinalizedReportByEquipmentAndAccount));
   }

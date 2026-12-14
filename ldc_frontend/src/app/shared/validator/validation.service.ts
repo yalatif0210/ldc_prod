@@ -56,11 +56,13 @@ export class ValidationService extends SharedService {
     );
   }
 
-  findLastFinalizedReportByEquipmentAndAccount(equipment_name: string): Observable<any> {
+  /** Dernier rapport validé qui PRÉCÈDE la semaine period_name (vide : le plus récent). */
+  findLastFinalizedReportByEquipmentAndAccount(equipment_name: string, period_name = ''): Observable<any> {
     return this.query(ReportModel.lastFinalizedReportByEquipmentAndAccount, {
       request: {
         account_id: this.authService.userAccountId,
         equipment_name,
+        period_name,
       },
     });
   }
@@ -70,9 +72,10 @@ export class ValidationService extends SharedService {
     validator_schema: any,
     account_id: number,
     equipment_id: number,
-    equipment_name: any
+    equipment_name: any,
+    period_name = ''
   ) {
-    return this.findLastFinalizedReportByEquipmentAndAccount(equipment_name).pipe(
+    return this.findLastFinalizedReportByEquipmentAndAccount(equipment_name, period_name).pipe(
       map(response => {
         const last_report = response.data.lastFinalizedReportByEquipmentAndAccount;
         const validation_data = this.validationData(form_value, validator_schema, last_report);
